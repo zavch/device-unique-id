@@ -1,7 +1,11 @@
 package main
 
 import (
+	"crypto/rand"
+	"crypto/rsa"
 	"crypto/sha256"
+	"crypto/x509"
+	"encoding/base64"
 	"encoding/hex"
 	"flag"
 	"log"
@@ -38,7 +42,7 @@ func main() {
 				req := string(buf[:i])
 				array := strings.Split(req, ":")
 				log.Printf("req=%s\n", array)
-				if len(array) != 2 {
+				if len(array) != 2 && len(array) != 3 {
 					log.Printf("不支持的请求: %s\n", req)
 					break
 				}
@@ -60,6 +64,27 @@ func main() {
 				hash := sha256.Sum256([]byte(diskSerialNumber + mac))
 				result := hex.EncodeToString(hash[:])
 				log.Printf("diskSerialNumber=%s, mac=%s, result=%s\n", diskSerialNumber, mac, result)
+				if len(array) == 3 {
+					// 需要加密
+					data, err := base64.StdEncoding.DecodeString(array[2])
+					if err != nil {
+						log.Println(err)
+						break
+					}
+					pub, err := x509.ParsePKIXPublicKey(data)
+					if err != nil {
+						log.Println(err)
+						break
+					}
+					publicKey := pub.(*rsa.PublicKey)
+					bytes, err := rsa.EncryptPKCS1v15(rand.Reader, publicKey, []byte(result))
+					if err != nil {
+						log.Println(err)
+						break
+					}
+					result = base64.StdEncoding.EncodeToString(bytes)
+					log.Printf("encrypt result=%s\n", result)
+				}
 				c.Write([]byte(result))
 			}
 			c.Close()
