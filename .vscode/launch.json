@@ -5,13 +5,49 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "java",
+            "name": "TestRSA",
+            "request": "launch",
+            "mainClass": "com.github.zavch.TestRSA",
+            "projectName": "device-unique-id-test",
+            "args": [
+                "${workspaceFolder}/device-unique-id.sock"
+            ]
+        },
+        {
+            "type": "java",
+            "name": "TestSM2",
+            "request": "launch",
+            "mainClass": "com.github.zavch.TestSM2",
+            "projectName": "device-unique-id-test",
+            "args": [
+                "${workspaceFolder}/device-unique-id.sock"
+            ]
+        },
+        {
             "name": "Launch main.go",
             "type": "go",
             "request": "launch",
             "mode": "auto",
             "program": "main.go",
             "args": [
-                "-p", "${workspaceFolder}/device-unique-id.sock"
+                "-p",
+                "${workspaceFolder}/device-unique-id.sock"
+            ]
+        },
+        {
+            "name": "Launch main.go sm2",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "main.go",
+            "args": [
+                "-p",
+                "${workspaceFolder}/device-unique-id.sock",
+                "-e",
+                "sm2",
+                "-a",
+                "sm3"
             ]
         }
     ]

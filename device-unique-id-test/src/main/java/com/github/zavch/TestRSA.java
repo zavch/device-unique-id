@@ -1,3 +1,4 @@
+package com.github.zavch;
 import java.net.UnixDomainSocketAddress;
 import java.nio.ByteBuffer;
 import java.nio.channels.SocketChannel;
@@ -8,7 +9,7 @@ import java.util.Base64;
 
 import javax.crypto.Cipher;
 
-public class Test {
+public class TestRSA {
     public static void main(String[] args) throws Exception {
         String sockPath;
         if (args.length > 0) {
